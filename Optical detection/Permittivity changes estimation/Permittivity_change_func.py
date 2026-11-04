@@ -292,9 +292,9 @@ def Delta_eps_e_density(w_p, gamma_0) :
 
     # in eV
     def a_drude_energy(energy) :
-        return (1- eps_1_drude(energy* sc.constants.e / sc.constants.hbar  ))
+        return (1- eps_1_drude(energy * sc.constants.e / sc.constants.hbar))
     def b_drude_energy(energy) :
-        return(-eps_2_drude(energy * sc.constants.e / sc.constants.hbar ))
+        return(-eps_2_drude(energy * sc.constants.e / sc.constants.hbar))
 
     # in meters
     def a_drude_wavelength(lda) :

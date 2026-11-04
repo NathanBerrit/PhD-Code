@@ -217,19 +217,21 @@ def plot_3_modes(ax, Permittivity_change, Spectra_info, band_contribution = 'bot
 
 
 
-def get_COMSOL_spectra_with_deps1_deps2(dir_root, ND_name, spectra_name_root) :
+def get_COMSOL_spectra_with_deps1_deps2(dir_root, folder_name, spectra_name_root) :
     """Get COMSOL spectra results 
 
     Args:
         dir_root (_type_): _description_
-        ND_name (_type_): _description_
+        folder_name (_type_): _description_
         spectra_name_root (_type_): _description_
 
     Returns:
         _type_: _description_
     """
+
+
     
-    os.chdir('\\'.join([dir_root, ND_name, 'detailed spectra']))
+    os.chdir(r'\\'.join([dir_root, folder_name, 'detailed spectra']))
     f = pd.read_csv(spectra_name_root + '.csv', skiprows = 4 )
     f_eps2 = pd.read_csv(spectra_name_root + ' - deps2 0,001eps2' + '.csv', skiprows = 4 )
     f_eps1 = pd.read_csv(spectra_name_root + ' - deps1 0,001eps1' + '.csv', skiprows = 4 )
@@ -255,3 +257,14 @@ def get_COMSOL_spectra_with_deps1_deps2(dir_root, ND_name, spectra_name_root) :
     return data
 
 
+
+def save_ext_change_data_excel(fname, dir_to_save, Ds) :
+    
+    os.chdir(dir_to_save)
+    df = pd.DataFrame({'lambda (m)' : Ds['Lambda']*1e9,\
+                       'Ds_Geometry (nm2)' : Ds['geometry']*1e18,\
+                       'Ds_eps1 (nm2)' : Ds['eps1']*1e18,\
+                        'Ds_eps2 (nm2)' : Ds['eps2']*1e18,\
+                        'Ds tot (nm2)': Ds['tot']*1e18
+                        })
+    df.to_csv(fname + '.csv', index=False)

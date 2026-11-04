@@ -348,9 +348,9 @@ def Plot_acoustic_fit(Trace, ax,  n_modes=1, tmax=1000, idx_delay=40, prop_ord=0
     text =''
     for j in range(n_modes) :
         coeff_num = str(j+1)
-        text += 'A' + coeff_num + r' = ({:.1f} $\pm$ {:.1f}) e-5'.format(np.round(Trace.acoustic_fit[str(n_modes) + ' modes']['A' + coeff_num]*1e5*np.exp(-Trace.time_cropped/Trace.acoustic_fit[str(n_modes) + ' modes']['tau' + coeff_num]), 1), Trace.acoustic_fit[str(n_modes) + ' modes']['A' + coeff_num+'_err']*1e5)
+        text += 'A' + coeff_num + r' = ({:.3f} $\pm$ {:.3f}) e-5'.format(np.round(Trace.acoustic_fit[str(n_modes) + ' modes']['A' + coeff_num]*1e5*np.exp(-Trace.time_cropped/Trace.acoustic_fit[str(n_modes) + ' modes']['tau' + coeff_num]), 1), Trace.acoustic_fit[str(n_modes) + ' modes']['A' + coeff_num+'_err']*1e5)
         text += ', tau' + coeff_num + r' = ({:.1f} $\pm$ {:.1f}) ps'.format(np.round(Trace.acoustic_fit[str(n_modes) + ' modes']['tau' + coeff_num], 1), Trace.acoustic_fit[str(n_modes) + ' modes']['tau' + coeff_num+'_err'])
-        text += ', T' + coeff_num + r' = ({:.1f} $\pm$ {:.1f}) ps'.format(np.round(Trace.acoustic_fit[str(n_modes) + ' modes']['T' + coeff_num], 1), Trace.acoustic_fit[str(n_modes) + ' modes']['T' + coeff_num+'_err'])
+        text += ', T' + coeff_num + r' = ({:.2f} $\pm$ {:.2f}) ps'.format(np.round(Trace.acoustic_fit[str(n_modes) + ' modes']['T' + coeff_num], 1), Trace.acoustic_fit[str(n_modes) + ' modes']['T' + coeff_num+'_err'])
         text += ', phi' + coeff_num + r' = ({:.1f} $\pm$ {:.1f}) $^\circ$'.format(np.round(Trace.acoustic_fit[str(n_modes) + ' modes']['phi' + coeff_num]*180/np.pi, 1), Trace.acoustic_fit[str(n_modes) + ' modes']['phi' + coeff_num+'_err']*180/np.pi)
         text += ', Q' + coeff_num + r' = ({:.1f} $\pm$ {:.1f})'.format(np.round(Trace.acoustic_fit[str(n_modes) + ' modes']['Q' + coeff_num], 1), Trace.acoustic_fit[str(n_modes) + ' modes']['Q' + coeff_num+'_err'])
         text += '\n'

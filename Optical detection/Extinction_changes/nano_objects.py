@@ -238,17 +238,6 @@ def save_spectra_data_excel(fname, dir_to_save, nano_object) :
     df.to_csv(fname + '.csv', index=False)
 
 
-def save_ext_change_data_excel(fname, dir_to_save, Ds) :
-    
-    os.chdir(dir_to_save)
-    df = pd.DataFrame({'lambda (m)' : Ds['Lambda']*1e9,\
-                       'Ds_Geometry (nm2)' : Ds['geometry']*1e18,\
-                       'Ds_eps1 (nm2)' : Ds['eps1']*1e18,\
-                        'Ds_eps2 (nm2)' : Ds['eps2']*1e18,\
-                        'Ds tot (nm2)': Ds['tot']*1e18
-                        })
-    df.to_csv(fname + '.csv', index=False)
-
 
 def get_permittivity_tabulated_data(dir_root, fname) :
     """Get the permittivity from refractive index.info website
