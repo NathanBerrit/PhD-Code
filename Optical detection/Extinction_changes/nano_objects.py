@@ -303,7 +303,15 @@ def get_sigma_mie_spectra_synthesis(dir_root, fname = 'Synthesis.dat') :
 
 
 def get_spectra_synthesis_ellipsoid(dir_root, fname = 'Synthesis.dat') :
+    """For the article, I work with a dipolar model, so I need to consider s_abs for my calculations.
 
+    Args:
+        dir_root (_type_): _description_
+        fname (str, optional): _description_. Defaults to 'Synthesis.dat'.
+
+    Returns:
+        _type_: _description_
+    """
     os.chdir(dir_root)
 
         
@@ -316,9 +324,9 @@ def get_spectra_synthesis_ellipsoid(dir_root, fname = 'Synthesis.dat') :
     data = df.to_numpy()
     res = {}
     res['lambda'] = data[:,0]*1e-9
-    res['dsigma/deps1'] = data[:,8]*1e-18
-    res['dsigma/deps2'] = data[:,14]*1e-18
-    res['dsigma_dilatation'] = data[:,19]*1e-18
-    res['dsigma_contraction'] = data[:,-1]*1e-18
+    res['dsigma/deps1'] = data[:,9]*1e-18
+    res['dsigma/deps2'] = data[:,15]*1e-18
+    res['dsigma_dilatation'] = data[:,20]*1e-18
+    res['dsigma_contraction'] = data[:,27]*1e-18
 
     return res

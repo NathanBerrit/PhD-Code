@@ -33,13 +33,13 @@ def print_acoustic_variation_fullnorm(ax, Data, key) :
 
 def print_acoustic_variation_T_norm(ax, Data, key) :
 
-    ax.scatter(Data['acoustic']['lambda_probe'],Data['acoustic']['Delta_sigma_ac_normalized'],  color = Data['color'], s=15,  label = key )
-    ax.errorbar(Data['acoustic']['lambda_probe'],Data['acoustic']['Delta_sigma_ac_normalized'], yerr = np.abs(Data['acoustic']['Delta_sigma_ac_normalized_err']),linestyle='', color = Data['color'] )
+    ax.scatter(1240/Data['acoustic']['lambda_probe'],Data['acoustic']['Delta_sigma_ac_normalized'],  color = Data['color'], s=15,  label = key )
+    ax.errorbar(1240/Data['acoustic']['lambda_probe'],Data['acoustic']['Delta_sigma_ac_normalized'], yerr = np.abs(Data['acoustic']['Delta_sigma_ac_normalized_err']),linestyle='', color = Data['color'] )
     
     ax.axhline(0, color='black')
-    ax.axvline(Data['lda_SPR']*1e9, color = Data['color'], linestyle='--')
+    ax.axvline(1240/(Data['lda_SPR']*1e9), color = Data['color'], linestyle='--')
 
-    ax.set_xlabel('Lambda (nm)')
+    ax.set_xlabel('Energy (eV)')
     ax.set_ylabel(r'$\frac{\Delta \sigma_{ext}}{\Delta T}$ (nm$^2$ K$^{-1}$)')
     plt.legend(fontsize=10)
 
@@ -88,11 +88,11 @@ def print_thermic_variation_T_norm(ax, Data, key) :
 
 
 
-    ax.scatter(Data['thermic']['lambda_probe'],Data['thermic']['Delta_sigma_th_normalized'], s=15, color = Data['color'], label = key )
-    ax.errorbar(Data['thermic']['lambda_probe'],Data['thermic']['Delta_sigma_th_normalized'], yerr = np.abs(Data['thermic']['Delta_sigma_th_normalized_err']), color = Data['color'], linestyle='' )
+    ax.scatter(1240/Data['thermic']['lambda_probe'],Data['thermic']['Delta_sigma_th_normalized'], s=15, color = Data['color'], label = key )
+    ax.errorbar(1240/Data['thermic']['lambda_probe'],Data['thermic']['Delta_sigma_th_normalized'], yerr = np.abs(Data['thermic']['Delta_sigma_th_normalized_err']), color = Data['color'], linestyle='' )
     
     ax.axhline(0, color='black')
-    ax.axvline(Data['lda_SPR']*1e9, color = Data['color'], linestyle='--')
+    ax.axvline(1240/(Data['lda_SPR']*1e9), color = Data['color'], linestyle='--')
 
     plt.legend(fontsize=10)
 

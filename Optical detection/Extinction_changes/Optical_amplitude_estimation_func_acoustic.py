@@ -46,8 +46,8 @@ def get_COMSOL_spectra(dir_root, folder_name, spectra_name_root, correction_coef
     data['D'] = f_morphology['% D (m)'].__array__()[0]
     data['correction coefficient'] = correction_coefficient
 
-    data['lambda'] = (f['lda (m)'].__array__())
-    data['energy'] = 1240/data['lambda']*1e-9
+    data['Lambda'] = (f['lda (m)'].__array__())
+    data['energy'] = 1240/data['Lambda']*1e-9
     data['sigma_scat'] = (f['s_scat - PML (s^6*A^2/kg^2)'].__array__())
     data['sigma_abs'] = (f['s_abs (s^6*A^2/kg^2)'].__array__())
     data['sigma_ext'] = data['sigma_abs'] + data['sigma_scat']
@@ -79,11 +79,13 @@ def compute_acoustic_changes(Permittivity_change, Spectra_info, band_contributio
 
     print('dV/V / (3*alpha) = ', dV/V / (3*alpha))
     Ds = {}
-    Ds['Lambda'] = Spectra_info['lambda']
+    Ds['Lambda'] = Spectra_info['Lambda']
+    Ds['energy'] = Spectra_info['energy']
 
     # Drude e density contribution
     deps1_e_density = Permittivity_change['Drude']['e density']['delta_eps1'](1240/Ds['Lambda']*1e-9) * dV/V
     deps2_e_density = Permittivity_change['Drude']['e density']['delta_eps2'](1240/Ds['Lambda']*1e-9) * dV/V
+
 
     # Interband contribution
     deps1_interband_Ldp = - Permittivity_change['ib']['deps1/deV']['Ldp'](1240/Ds['Lambda']*1e-9) * Ldp_coeff * 1/(3*alpha) * dV/V
@@ -114,8 +116,8 @@ def compute_acoustic_changes(Permittivity_change, Spectra_info, band_contributio
     deps2_tot = (deps2_e_density + deps2_interband)
 
     Ds['morphology'] = Spectra_info['dsigma/dV morphology'] * dV 
-    Ds['eps1'] = Spectra_info['dsigma/deps1'] * deps1_tot 
-    Ds['eps2'] =  Spectra_info['dsigma/deps2'] * deps2_tot 
+    Ds['eps1'] = Spectra_info['dsigma/deps1'] * deps1_tot
+    Ds['eps2'] =  Spectra_info['dsigma/deps2'] * deps2_tot
     Ds['tot'] = Ds['eps2'] + Ds['eps1'] + Ds['morphology']
     return Ds
 
